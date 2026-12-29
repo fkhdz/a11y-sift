@@ -1,0 +1,32 @@
+# Go builds and local binaries
+bin/
+dist/
+*.exe
+*.exe~
+*.test
+*.prof
+/.agents/skills/a11y-sift/scripts/scripts
+
+# Test coverage and generated audit reports
+coverage/
+coverage.out
+coverage.html
+reports/
+
+# Local Go workspace files. Keep go.mod and go.sum in Git.
+go.work
+go.work.sum
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Editor and operating system files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

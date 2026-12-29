@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Go tests on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: .agents/skills/a11y-sift
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .agents/skills/a11y-sift/go.mod
+          cache-dependency-path: .agents/skills/a11y-sift/go.sum
+
+      - name: Verify module dependencies
+        run: go mod verify
+      - name: Check module files
+        run: go mod tidy -diff
+      - name: Run static checks
+        run: go vet ./...
+      - name: Run unit and integration tests
+        run: go test -mod=readonly -count=1 -cover -v ./...
